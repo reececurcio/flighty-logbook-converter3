@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061f4a" />
+  <title>Flighty Conversion</title>
+  <link rel="manifest" href="manifest.webmanifest?v=6" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=6" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="icon-192.png?v=6" alt="Flighty Conversion icon" class="app-icon" />
+      <div>
+        <p class="eyebrow">VERSION 6.0</p>
+        <h1>Flighty Conversion</h1>
+        <p>Convert Flighty exports into a pilot-logbook-ready Excel or CSV file.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="file-picker">
+        <span>Choose Flighty CSV</span>
+        <input id="fileInput" type="file" accept=".csv,text/csv" />
+      </label>
+      <p id="fileName" class="muted">No file selected</p>
+
+      <div class="settings-grid">
+        <label>Crew role
+          <select id="crewRole">
+            <option value="SIC" selected>SIC</option>
+            <option value="PIC">PIC</option>
+          </select>
+        </label>
+        <label>Night begins
+          <select id="nightOffset">
+            <option value="15" selected>15 min after sunset</option>
+            <option value="30">30 min after sunset</option>
+            <option value="60">60 min after sunset</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="toggle"><input id="useDiversion" type="checkbox" checked /> Use diversion airport for timing and landing calculations</label>
+
+      <button id="convertBtn" class="primary" disabled>Convert Flights</button>
+      <progress id="progress" max="100" value="0" hidden></progress>
+      <p id="status" class="status">Choose a CSV to begin.</p>
+    </section>
+
+    <section id="resultsCard" class="card" hidden>
+      <h2 id="resultTitle">Results</h2>
+      <div id="summaryGrid" class="summary-grid"></div>
+      <div class="actions">
+        <button id="xlsxBtn" class="primary">Save Excel</button>
+        <button id="csvBtn">Save CSV</button>
+      </div>
+
+      <details>
+        <summary>Show flight preview and UTC checks</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>From</th><th>To</th><th>Total</th><th>Night</th><th>PIC</th><th>SIC</th><th>Day Ldg</th><th>Night Ldg</th><th>Time zones</th><th>UTC check</th></tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="card note">
+      <h2>How block time is calculated</h2>
+      <p>Gate-out is interpreted in the departure airport’s local IANA time zone. Gate-in is interpreted in the actual arrival airport’s local IANA time zone. Both are converted to UTC first, then subtracted.</p>
+      <p>Night time is estimated minute by minute between actual takeoff and landing, beginning at your selected number of minutes after sunset.</p>
+    </section>
+  </main>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
